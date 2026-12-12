@@ -11,7 +11,7 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 
-public class BlockRegistryObjects extends AbstractRegistryObjects<Block> {
+public class BlockRegistryObjects extends RegistryObjects<Block> {
 
     public BlockRegistryObjects(String modID) {
         super(modID, Registries.BLOCK);
@@ -19,12 +19,11 @@ public class BlockRegistryObjects extends AbstractRegistryObjects<Block> {
 
     public <A extends Block> RegistryEntry.BlockEntry<A> register(String name, Function<Block.Properties, A> object, UnaryOperator<Block.Properties> blockProperties) {
         Identifier rl = IDUtils.id(modID, name);
-        ResourceKey<Block> key = ResourceKey.create(registryKey, rl);
+        ResourceKey<Block> key = ResourceKey.create(getResourceKey().registryKey(), rl);
         Supplier<A> memoize = Suppliers.memoize(() -> object.apply(blockProperties.apply(Block.Properties.of().setId(key))));
         RegistryEntry.BlockEntry<A> entry = new RegistryEntry.BlockEntry<>(key, memoize);
         objects.add(entry);
         return entry;
     }
-
 
 }

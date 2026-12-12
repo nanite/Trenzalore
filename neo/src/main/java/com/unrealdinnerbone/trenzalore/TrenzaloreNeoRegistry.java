@@ -1,9 +1,7 @@
 package com.unrealdinnerbone.trenzalore;
 
 import com.mojang.serialization.MapCodec;
-import com.unrealdinnerbone.trenzalore.api.attachment.AttachmentReference;
 import com.unrealdinnerbone.trenzalore.api.platform.services.IRegistry;
-import com.unrealdinnerbone.trenzalore.api.registry.AbstractRegistryObjects;
 import com.unrealdinnerbone.trenzalore.api.registry.Regeneration;
 import com.unrealdinnerbone.trenzalore.api.registry.RegistryEntry;
 import com.unrealdinnerbone.trenzalore.api.registry.RegistryObjects;
@@ -23,7 +21,7 @@ public class TrenzaloreNeoRegistry implements IRegistry {
 
 
     @Override
-    public List<AbstractRegistryObjects<?>> getRegistryObjects() {
+    public List<RegistryObjects<?>> getRegistryObjects() {
         return List.of(GLOBAL_LOOT_MODIFIERS);
     }
 

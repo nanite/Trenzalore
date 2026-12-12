@@ -15,6 +15,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Set;
@@ -23,8 +24,14 @@ import java.util.function.Consumer;
 
 public class Regeneration {
 
+    @Deprecated
+    @ApiStatus.ScheduledForRemoval(inVersion = "27.0.0")
     public static <T> RegistryObjects<T> create(String modID, ResourceKey<Registry<T>> registry) {
         return RegistryObjects.of(modID, registry);
+    }
+
+    public static <T> RegistryObjects<T> of(String modID, Registry<T> registryKey) {
+        return new RegistryObjects<>(modID, registryKey);
     }
 
     public static ItemRegistryObjects createItemRegistry(String modID) {

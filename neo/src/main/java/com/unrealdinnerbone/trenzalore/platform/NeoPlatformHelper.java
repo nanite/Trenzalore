@@ -3,23 +3,21 @@ package com.unrealdinnerbone.trenzalore.platform;
 import com.unrealdinnerbone.trenzalore.api.attachment.AttachmentBuilder;
 import com.unrealdinnerbone.trenzalore.api.attachment.AttachmentReference;
 import com.unrealdinnerbone.trenzalore.api.platform.services.IPlatformHelper;
-import com.unrealdinnerbone.trenzalore.api.registry.AbstractRegistryObjects;
-import com.unrealdinnerbone.trenzalore.api.registry.RegistryEntry;
 import com.unrealdinnerbone.trenzalore.api.registry.RegistryObjects;
-import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
+import net.neoforged.fml.loading.FMLLoader;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import org.jetbrains.annotations.ApiStatus;
-import org.spongepowered.asm.mixin.injection.At;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -51,8 +49,8 @@ public class NeoPlatformHelper implements IPlatformHelper {
     }
 
     @Override
-    public <T> void registryRegistryObjects(String modId, AbstractRegistryObjects<T> registryObjects) {
-        DeferredRegister<T> deferredRegister = DeferredRegister.create(registryObjects.registryKey(), modId);
+    public <T> void registryRegistryObjects(String modId, RegistryObjects<T> registryObjects) {
+        DeferredRegister<T> deferredRegister = DeferredRegister.create(registryObjects.getResourceKey().registryKey(), modId);
         registryObjects.objects().forEach(registryEntry ->
                 deferredRegister.register(registryEntry.key().identifier().getPath(), registryEntry.getEntry()));
         IEventBus modEventBus = ModList.get().getModContainerById(modId)
@@ -107,5 +105,8 @@ public class NeoPlatformHelper implements IPlatformHelper {
         return ATTACHMENT_TYPE_REGISTRY_OBJECTS.computeIfAbsent(modId, id -> DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, id));
     }
 
-
+    @Override
+    public boolean isClientSide() {
+        return FMLLoader.getCurrent().getDist() == Dist.CLIENT;
+    }
 }

@@ -4,9 +4,9 @@ import com.mojang.logging.LogUtils;
 import com.unrealdinnerbone.trenzalore.api.attachment.AttachmentBuilder;
 import com.unrealdinnerbone.trenzalore.api.attachment.AttachmentReference;
 import com.unrealdinnerbone.trenzalore.api.platform.services.IPlatformHelper;
-import com.unrealdinnerbone.trenzalore.api.registry.AbstractRegistryObjects;
 import com.unrealdinnerbone.trenzalore.api.registry.RegistryEntry;
 import com.unrealdinnerbone.trenzalore.api.registry.RegistryObjects;
+import net.fabricmc.api.EnvType;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
@@ -14,7 +14,6 @@ import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.event.Event;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
@@ -60,14 +59,11 @@ public class FabricPlatformHelper implements IPlatformHelper {
     }
 
     @Override
-    public <T> void registryRegistryObjects(String modId, AbstractRegistryObjects<T> registryObjects) {
-        ResourceKey<Registry<T>> registryKey = registryObjects.registryKey();
-        BuiltInRegistries.REGISTRY.get(registryKey.identifier()).ifPresentOrElse(registry -> {
-            Registry<T> theRegistry = (Registry<T>) registry.value();
-            for (RegistryEntry<T> object : registryObjects.objects()) {
-                Registry.register(theRegistry, object.key(), object.getEntry().get());
-            }
-        }, () -> LOGGER.error("Failed to find registry: {}", registryKey.identifier()));
+    public <T> void registryRegistryObjects(String modId, RegistryObjects<T> registryObjects) {
+        Registry<T> theRegistry = registryObjects.registry();
+        for (RegistryEntry<T> object : registryObjects.objects()) {
+            Registry.register(theRegistry, object.key(), object.getEntry().get());
+        }
     }
 
 
@@ -90,5 +86,10 @@ public class FabricPlatformHelper implements IPlatformHelper {
             }
         });
         return new FabricAttachmentReference<>(attachmentType);
+    }
+
+    @Override
+    public boolean isClientSide() {
+        return  FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT;
     }
 }
