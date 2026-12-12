@@ -47,7 +47,6 @@ public class Regeneration {
         return Services.PLATFORM.registerAttachment(identifier, consumerr);
     }
 
-
     public interface BESuppler<T extends BlockEntity> extends BlockEntityType.BlockEntitySupplier<T> {
 
         @Override
