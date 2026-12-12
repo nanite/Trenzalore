@@ -21,7 +21,7 @@ public class ItemRegistryObjects extends RegistryObjects<Item> {
 
     public <A extends Item> RegistryEntry.ItemEntry<A> register(String name, Function<Item.Properties, A> object, UnaryOperator<Item.Properties> itemProperties) {
         Identifier rl = IDUtils.id(modID, name);
-        ResourceKey<Item> key = ResourceKey.create(getResourceKey().registryKey(), rl);
+        ResourceKey<Item> key = ResourceKey.create(getResourceKey(), rl);
         Supplier<A> memoize = Suppliers.memoize(() -> object.apply(itemProperties.apply(new Item.Properties().setId(key))));
         RegistryEntry.ItemEntry<A> entry = new RegistryEntry.ItemEntry<>(key, memoize);
         objects.add(entry);

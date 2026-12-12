@@ -19,7 +19,7 @@ public class BlockRegistryObjects extends RegistryObjects<Block> {
 
     public <A extends Block> RegistryEntry.BlockEntry<A> register(String name, Function<Block.Properties, A> object, UnaryOperator<Block.Properties> blockProperties) {
         Identifier rl = IDUtils.id(modID, name);
-        ResourceKey<Block> key = ResourceKey.create(getResourceKey().registryKey(), rl);
+        ResourceKey<Block> key = ResourceKey.create(getResourceKey(), rl);
         Supplier<A> memoize = Suppliers.memoize(() -> object.apply(blockProperties.apply(Block.Properties.of().setId(key))));
         RegistryEntry.BlockEntry<A> entry = new RegistryEntry.BlockEntry<>(key, memoize);
         objects.add(entry);

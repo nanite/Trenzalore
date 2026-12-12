@@ -50,7 +50,7 @@ public class NeoPlatformHelper implements IPlatformHelper {
 
     @Override
     public <T> void registryRegistryObjects(String modId, RegistryObjects<T> registryObjects) {
-        DeferredRegister<T> deferredRegister = DeferredRegister.create(registryObjects.getResourceKey().registryKey(), modId);
+        DeferredRegister<T> deferredRegister = DeferredRegister.create(registryObjects.getResourceKey(), modId);
         registryObjects.objects().forEach(registryEntry ->
                 deferredRegister.register(registryEntry.key().identifier().getPath(), registryEntry.getEntry()));
         IEventBus modEventBus = ModList.get().getModContainerById(modId)

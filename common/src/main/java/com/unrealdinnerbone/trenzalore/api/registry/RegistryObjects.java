@@ -56,7 +56,7 @@ public class RegistryObjects<T> {
 
     public <O extends T> TypedRegistryEntry<T, O> register(String name, Supplier<O> object) {
         Identifier rl = IDUtils.id(modID, name);
-        ResourceKey<T> key = ResourceKey.create(getResourceKey().registryKey(), rl);
+        ResourceKey<T> key = ResourceKey.create(getResourceKey(), rl);
         TypedRegistryEntry<T, O> entry = new TypedRegistryEntry<>(key, Suppliers.memoize(object::get));
         objects.add(entry);
         return entry;
@@ -64,7 +64,7 @@ public class RegistryObjects<T> {
 
     public <O extends T> TypedRegistryEntry<T, O> registerWithId(String name, Function<ResourceKey<T>, O> object) {
         Identifier rl = IDUtils.id(modID, name);
-        ResourceKey<T> key = ResourceKey.create(getResourceKey().registryKey(), rl);
+        ResourceKey<T> key = ResourceKey.create(getResourceKey(), rl);
         Supplier<O> memoize = Suppliers.memoize(() -> object.apply(key));
         TypedRegistryEntry<T, O> entry = new TypedRegistryEntry<>(key, memoize);
         objects.add(entry);
@@ -84,7 +84,7 @@ public class RegistryObjects<T> {
                 .map(Function.identity(), registryResourceKey -> (Registry<T>) BuiltInRegistries.REGISTRY.get(registryResourceKey.identifier()).orElseThrow().value());
     }
 
-    public ResourceKey<T> getResourceKey() {
-        return (ResourceKey<T>) registry.map(Registry::key, Function.identity());
+    public ResourceKey<Registry<T>> getResourceKey() {
+        return registry.map(registry -> (ResourceKey<Registry<T>>) registry.key(), Function.identity());
     }
 }
